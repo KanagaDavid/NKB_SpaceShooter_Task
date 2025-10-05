@@ -153,7 +153,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
-  bulletPrefab: {fileID: 7371854103916871011, guid: 8a688d17bd5331f48ba5f8b7adf6292f, type: 3}
   firePoint: {fileID: 478262249}
   bulletSound: {fileID: 211568252}
 --- !u!212 &211568248
@@ -720,6 +719,12 @@ MonoBehaviour:
   - tag: Explosion
     prefab: {fileID: 4768615082872707942, guid: f3e1f3a72f2a2764abb0b4498bcf12a2, type: 3}
     size: 15
+  - tag: Enemy
+    prefab: {fileID: 3321561627920910462, guid: e9099a954eb8b1a438cad7081db778d9, type: 3}
+    size: 2
+  - tag: EnemyBullet
+    prefab: {fileID: 4515575034647073653, guid: 50a005387dc181f448e2cae3f1b31df1, type: 3}
+    size: 30
 --- !u!1 &1254886450
 GameObject:
   m_ObjectHideFlags: 0

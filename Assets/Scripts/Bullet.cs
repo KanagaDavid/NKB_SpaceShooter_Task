@@ -4,6 +4,7 @@ public class Bullet : MonoBehaviour
 {
     public float speed = 10f;
     public float lifetime = 2f;
+    public bool isPlayerBullet;
     private float timer;
 
     void OnEnable()
@@ -13,7 +14,11 @@ public class Bullet : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector2.up * speed * Time.deltaTime);
+        if (isPlayerBullet)
+            transform.Translate(Vector2.up * speed * Time.deltaTime);
+        else
+            transform.Translate(Vector2.down * speed * Time.deltaTime);
+
         timer += Time.deltaTime;
 
         if (timer >= lifetime)
@@ -22,7 +27,7 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Asteroid"))
+        if (collision.CompareTag("Asteroid") && isPlayerBullet)
         {
             collision.gameObject.SetActive(false);
             gameObject.SetActive(false);
@@ -36,6 +41,15 @@ public class Bullet : MonoBehaviour
             ps.Play();
 
             ObjectPool.Instance.StartCoroutine(DisableAfterSeconds(explosion, ps.main.duration));
+        }
+        else if (collision.CompareTag("Enemy") && isPlayerBullet)
+        {
+            collision.gameObject.SetActive(false);
+            gameObject.SetActive(false);
+        }
+        else if(collision.CompareTag("Player"))
+        {
+            Debug.Log("Hit player");
         }
     }
 
