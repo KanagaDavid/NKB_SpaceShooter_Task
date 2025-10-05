@@ -219,7 +219,7 @@ Transform:
   m_GameObject: {fileID: 211568246}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -3.57, z: 0}
+  m_LocalPosition: {x: 0, y: -1.6, z: 0}
   m_LocalScale: {x: 0.3, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -725,6 +725,9 @@ MonoBehaviour:
   - tag: EnemyBullet
     prefab: {fileID: 4515575034647073653, guid: 50a005387dc181f448e2cae3f1b31df1, type: 3}
     size: 30
+  - tag: PowerUp
+    prefab: {fileID: 1809910088853308202, guid: 523491c0baed3f7418b93714611ec202, type: 3}
+    size: 5
 --- !u!1 &1254886450
 GameObject:
   m_ObjectHideFlags: 0

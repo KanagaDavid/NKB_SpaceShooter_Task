@@ -28,4 +28,13 @@ public class Asteroid : MonoBehaviour
             gameObject.SetActive(false);
         }
     }
+
+    private void OnDisable()
+    {
+        // Random chance to spawn a power-up when destroyed
+        if (Random.value < 0.1f) // 10% chance
+        {
+            ObjectPool.Instance.SpawnFromPool("PowerUp", transform.position, Quaternion.identity);
+        }
+    }
 }
