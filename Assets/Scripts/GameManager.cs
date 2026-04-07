@@ -1,10 +1,25 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
     public float spawnRate = 2f;
     public float spawnOffset = 9f;
     public float spawnY = 5f;
+    public GameObject gameOverPanel;
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void Start()
     {
@@ -56,5 +71,15 @@ public class GameManager : MonoBehaviour
         GameObject asteroid = ObjectPool.Instance.SpawnFromPool("Enemy", spawnPos, Quaternion.identity);
         Vector2 directionToCenter = (-spawnPos).normalized;
         asteroid.GetComponent<Enemy>().Initialize(directionToCenter);
+    }
+
+    public void GameOver()
+    {
+        gameOverPanel.SetActive(true);
+    }
+
+    public void RestartBttn()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

@@ -17,7 +17,7 @@ public class Bullet : MonoBehaviour
         if (isPlayerBullet)
             transform.Translate(Vector2.up * speed * Time.deltaTime);
         else
-            transform.Translate(Vector2.down * speed * Time.deltaTime);
+            transform.Translate(Vector2.up * speed * Time.deltaTime);
 
         timer += Time.deltaTime;
 

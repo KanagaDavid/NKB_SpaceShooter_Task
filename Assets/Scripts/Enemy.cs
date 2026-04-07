@@ -42,7 +42,7 @@ public class Enemy : MonoBehaviour
 
     void Fire()
     {
-        GameObject bullet = ObjectPool.Instance.SpawnFromPool("EnemyBullet", transform.position, Quaternion.identity);
+        GameObject bullet = ObjectPool.Instance.SpawnFromPool("EnemyBullet", transform.position, Quaternion.Euler(0, 0, 180f));
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
